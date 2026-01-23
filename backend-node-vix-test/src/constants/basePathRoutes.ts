@@ -7,6 +7,7 @@ export const ROOT_PATH = {
   HOME: "/",
   BRANDMASTER: "/brand-master",
   USER: "/users",
+  AUTH: "/auth",
   VM: "/vm",
   UPLOADS: "/uploads",
 };
