@@ -5,6 +5,7 @@ import { ERROR_MESSAGE } from "../constants/erroMessages";
 import { STATUS_CODE } from "../constants/statusCode";
 import { querySchema } from "../types/validations/Queries/queryListAll";
 import { userUpdatedSchema } from "../types/validations/User/updateUser";
+import { hashPassword } from "../utils/password";
 
 export class UserService {
   constructor() {}
@@ -20,6 +21,9 @@ export class UserService {
   }
 
   async createNewUser(data: TUserCreated) {
+    const hashedPassword = await hashPassword(data.password);
+    data.password = hashedPassword;
+
     const existingUser = await this.userModel.getByEmail(data.email);
     if (existingUser) {
       throw new AppError(
@@ -48,6 +52,10 @@ export class UserService {
       }
     }
 
+    if (validData.password) {
+      const hashedPassword = await hashPassword(validData.password);
+      validData.password = hashedPassword;
+    }
     await this.userModel.updateUser(idUser, validData);
   }
 
