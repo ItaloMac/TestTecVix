@@ -60,4 +60,8 @@ export class UserModel {
       data: { updatedAt: new Date(), deletedAt: new Date() },
     });
   }
+
+  async registerUser(data: TUserCreated) {
+    await prisma.user.create({ data });
+  }
 }
