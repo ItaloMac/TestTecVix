@@ -32,8 +32,6 @@ describe("App", () => {
     expect(linkElement).toBeInTheDocument();
   });
 
-
-
   it("increments count when button is clicked", () => {
     render(<App />);
     const buttonElement = screen.getByTestId("count");

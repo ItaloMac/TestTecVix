@@ -237,7 +237,7 @@ export const VmCard = ({
               backgroundColor: actionExec ? theme[mode].blue : "transparent",
               border:
                 checkStatus(statusState, taskState?.action).isStopped ||
-                  checkStatus(statusState, taskState?.action).isPaused
+                checkStatus(statusState, taskState?.action).isPaused
                   ? "1px solid"
                   : "0px solid",
               borderColor: actionExec ? theme[mode].blue : theme[mode].tertiary,
@@ -529,7 +529,7 @@ export const VmCard = ({
                 checkStatus(statusState, taskState?.action, taskState?.task)
                   .isWaiting
               }
-              onClick={() => { }}
+              onClick={() => {}}
               sx={{
                 width: "40px",
                 height: "27px",
@@ -554,7 +554,7 @@ export const VmCard = ({
                 checkStatus(statusState, taskState?.action, taskState?.task)
                   .isWaiting
               }
-              onClick={() => { }}
+              onClick={() => {}}
               sx={{
                 width: "40px",
                 height: "27px",
