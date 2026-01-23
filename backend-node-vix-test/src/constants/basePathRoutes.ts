@@ -6,6 +6,7 @@ export const API_VERSION = {
 export const ROOT_PATH = {
   HOME: "/",
   BRANDMASTER: "/brand-master",
+  USER: "/users",
   VM: "/vm",
   UPLOADS: "/uploads",
 };
