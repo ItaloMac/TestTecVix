@@ -2,6 +2,7 @@ import { prisma } from "../database/client";
 import { TUserCreated } from "../types/validations/User/createUser";
 import { TQuery } from "../types/validations/Queries/queryListAll";
 import { TUserUpdated } from "../types/validations/User/updateUser";
+import { TRegisterUser } from "../types/validations/Auth/registerUser";
 
 export class UserModel {
   async getBydId(idUser: string) {
@@ -43,6 +44,12 @@ export class UserModel {
     });
   }
 
+  async getByUsername(username: string) {
+    return prisma.user.findFirst({
+      where: { username, deletedAt: null },
+    });
+  }
+
   async createNewUser(data: TUserCreated) {
     await prisma.user.create({ data });
   }
@@ -61,7 +68,7 @@ export class UserModel {
     });
   }
 
-  async registerUser(data: TUserCreated) {
+  async registerUser(data: TRegisterUser) {
     await prisma.user.create({ data });
   }
 
