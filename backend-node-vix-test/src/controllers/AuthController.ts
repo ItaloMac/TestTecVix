@@ -13,4 +13,9 @@ export class AuthController {
       .status(STATUS_CODE.CREATED)
       .json({ message: "User registered successfully" });
   }
+
+  async loginUser(req: CustomRequest<unknown>, res: Response) {
+    const { token } = await this.authService.loginUser(req.body);
+    return res.status(STATUS_CODE.OK).json({ token });
+  }
 }
