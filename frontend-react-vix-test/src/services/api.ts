@@ -8,11 +8,11 @@ export interface IResponse<T> {
 }
 
 export const baseAuth = (auth: Record<string, unknown> = {}) => {
-  const signature = import.meta.env.VITE_SIGN_HASH || "";
+  //const signature = import.meta.env.VITE_SIGN_HASH || "";
 
   return {
     headers: {
-      "x-sign": signature,
+      //"x-sign": signature,
       "Access-Control-Allow-Origin": "*",
       "Content-Type": "application/json",
       ...auth,
