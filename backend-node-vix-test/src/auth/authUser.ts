@@ -17,12 +17,13 @@ export const authUser = async (
   }
   const token = authorization.split(" ")[1];
 
-  // const idUser = verifyToken(token);
-  // const user = //
+  const idUser = verifyToken(token);
+  const user = req.user?.idUser === idUser.sub ? req.user : null;
+  const isInvalidUser = !user;
 
-  // if (isInvalidUser) {
-  //   throw new AppError(ERROR_MESSAGE.UNAUTHORIZED, STATUS_CODE.UNAUTHORIZED);
-  // }
-  // req.user = user;
+  if (isInvalidUser) {
+    throw new AppError(ERROR_MESSAGE.UNAUTHORIZED, STATUS_CODE.UNAUTHORIZED);
+  }
+  req.user = user;
   return next();
 };

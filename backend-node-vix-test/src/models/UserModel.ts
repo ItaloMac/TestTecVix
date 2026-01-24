@@ -64,4 +64,14 @@ export class UserModel {
   async registerUser(data: TUserCreated) {
     await prisma.user.create({ data });
   }
+
+  async comparePassword(idUser: string, password: string) {
+    const user = await prisma.user.findUnique({
+      where: { idUser },
+    });
+    if (!user) {
+      return false;
+    }
+    return user.password === password;
+  }
 }

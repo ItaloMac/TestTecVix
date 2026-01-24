@@ -16,4 +16,8 @@ authRoutes.post(`${USER_BASE_PATH}/register`, async (req, res) => {
   await authController.registerUser(req, res);
 });
 
+authRoutes.post(`${USER_BASE_PATH}/login`, async (req, res) => {
+  await authController.loginUser(req, res);
+});
+
 export default authRoutes;
