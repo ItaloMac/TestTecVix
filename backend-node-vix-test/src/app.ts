@@ -7,6 +7,7 @@ import { routes } from "./routes/_index";
 import { notImplemented } from "./middlewares/notImplemented";
 import { errorHandler } from "./middlewares/errorHandler";
 import { setupSwagger } from "./swagger";
+//import { validateSignature } from "./middlewares/validateSignature";
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.use(express.urlencoded({ limit: "100mb", extended: true }));
 
 app.use(express.static("public"));
 app.use(logs);
+//app.use(validateSignature);
 app.use(routes);
 setupSwagger(app);
 app.use(notImplemented);

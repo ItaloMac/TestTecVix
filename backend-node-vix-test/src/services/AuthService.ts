@@ -57,6 +57,7 @@ export class AuthService {
       sub: user.idUser.toString(),
       role: user.role,
       idBrandMaster: user.idBrandMaster,
+      isActive: user.isActive,
     });
 
     return { token };

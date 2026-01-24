@@ -12,6 +12,7 @@ interface IPayload {
   sub: string;
   role: "admin" | "manager" | "member";
   idBrandMaster?: number | null;
+  isActive?: boolean | null;
 }
 
 const expiresIn: SignOptions["expiresIn"] = "1h";
