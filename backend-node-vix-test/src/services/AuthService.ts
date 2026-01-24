@@ -1,5 +1,4 @@
 import { UserModel } from "../models/UserModel";
-import { TUserCreated } from "../types/validations/User/createUser";
 import { AppError } from "../errors/AppError";
 import { ERROR_MESSAGE } from "../constants/erroMessages";
 import { STATUS_CODE } from "../constants/statusCode";
@@ -7,12 +6,13 @@ import { hashPassword } from "../utils/password";
 import { comparePassword } from "../utils/password";
 import { genToken } from "../utils/jwt";
 import { TLoginUser } from "../types/validations/Auth/loginUser";
+import { TRegisterUser } from "../types/validations/Auth/registerUser";
 
 export class AuthService {
   constructor() {}
   private userModel = new UserModel();
 
-  async registerUser(data: TUserCreated) {
+  async registerUser(data: TRegisterUser) {
     const hashedPassword = await hashPassword(data.password);
     data.password = hashedPassword;
 
@@ -23,7 +23,16 @@ export class AuthService {
         STATUS_CODE.CONFLICT,
       );
     }
-    await this.userModel.createNewUser(data);
+
+    const existingUserName = await this.userModel.getByUsername(data.username);
+
+    if (existingUserName) {
+      throw new AppError(
+        ERROR_MESSAGE.USERNAME_ALREADY_EXISTS,
+        STATUS_CODE.CONFLICT,
+      );
+    }
+    await this.userModel.registerUser(data);
   }
 
   async loginUser(date: TLoginUser) {
