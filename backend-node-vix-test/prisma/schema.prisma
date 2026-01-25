@@ -64,6 +64,8 @@ model vM {
   deletedAt     DateTime?    @db.DateTime(0)
   os            String?
   brandMaster   brandMaster? @relation(fields: [idBrandMaster], references: [idBrandMaster])
+  pass          String?
+  location      ETaskLocation?
 
   @@index([idBrandMaster], map: "vM_idBrandMaster_fkey")
 }
@@ -97,4 +99,9 @@ enum ERole {
   admin
   manager
   member
+}
+
+enum ETaskLocation {
+  bre_barueri
+  usa_miami
 }
