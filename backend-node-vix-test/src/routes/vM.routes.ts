@@ -24,6 +24,10 @@ vMRoutes.get(`${BASE_PATH}/:idVM`, authUser, async (req, res) => {
   await vMController.getById(req, res);
 });
 
+vMRoutes.get(`${BASE_PATH}/:idVM/metrics`, authUser, async (req, res) => {
+  await vMController.metrics(req, res);
+});
+
 // ========= POSTs =========
 vMRoutes.post(BASE_PATH, authUser, isManagerOrIsAdmin, async (req, res) => {
   await vMController.createVM(req, res);

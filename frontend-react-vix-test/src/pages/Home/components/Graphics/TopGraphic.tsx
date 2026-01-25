@@ -3,12 +3,12 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Label } from "recharts";
 import { Stack, Typography } from "@mui/material";
 import { useZTheme } from "../../../../stores/useZTheme";
 import { useTranslation } from "react-i18next";
-import { IFormatData } from "../../../../types/socketType";
 import { useZGlobalVar } from "../../../../stores/useZGlobalVar";
+import { useVmMetrics } from "../../../../hooks/useVMMetrics";
 
 export const TopGraphic = () => {
   const [isLoading] = useState(false);
-  const [chartData] = useState<IFormatData[]>([]);
+  const { cpuData } = useVmMetrics();
   const { theme, mode } = useZTheme();
   const { t } = useTranslation();
 
@@ -54,7 +54,7 @@ export const TopGraphic = () => {
     ];
   };
 
-  const cpuUsage = (chartData[chartData.length - 1]?.value || 0) / 100;
+  const cpuUsage = (cpuData[cpuData.length - 1]?.value || 0) / 100;
   const valueColor =
     cpuUsage < 0.6
       ? theme[mode].ok
