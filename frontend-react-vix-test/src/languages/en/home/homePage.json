@@ -19,6 +19,11 @@
   "paused": "Paused",
   "so": "SO:",
   "waiting": "Waiting",
+  "editVm": "Edit Virtual Machine",
+  "vmName": "VM Name",
+  "vmPassword": "Password (optional)",
+  "backup": "Enable Backup",
+  "deleteVm": "Delete",
   "cardOne": {
     "title": "Welcome to",
     "info": "You don’t have any VMs created yet",
