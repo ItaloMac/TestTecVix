@@ -7,6 +7,7 @@ import { vMUpdatedSchema } from "../types/validations/VM/updateVM";
 import { vmListAllSchema } from "../types/validations/VM/vmListAll";
 import { getIO } from "../socket";
 import { generateVMMetricsHistory } from "../mocks/vmMetrics.mock";
+import { hashPassword } from "../utils/password";
 
 export class VMService {
   constructor() {}
@@ -26,6 +27,8 @@ export class VMService {
 
   async createNewVM(data: unknown) {
     const validateData = vMCreatedSchema.parse(data);
+    const hashedPass = await hashPassword(validateData.pass);
+    validateData.pass = hashedPass;
 
     const createdVM = await this.vMModel.createNewVM({
       ...validateData,

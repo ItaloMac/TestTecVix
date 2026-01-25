@@ -15,6 +15,7 @@
   "network": "Red",
   "operatingSystem": "Seleccione el sistema operativo",
   "operationalSystem": "Sistema Operativo (SO)",
+  "brandMaster": "Seleccione la Brand / Master",
   "linux": "Linux",
   "windows": "Windows",
   "ubuntuServer": "Ubuntu Server",

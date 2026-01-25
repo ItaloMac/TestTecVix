@@ -4,9 +4,10 @@ import { useZUserProfile } from "../stores/useZUserProfile";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./useAuth";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { passwordRegex, validatePassword } from "../utils/genStrongPass";
 import { MIN_PASS_SIZE } from "../configs/contants";
+import { useBrandMasterResources } from "./useBrandMasterResources";
 
 import {
   ENetworkType,
@@ -25,10 +26,28 @@ export const useVmResource = () => {
   const [isLoadingCreateVM, setIsLoadingCreateVM] = useState(false);
   const [isLoadingUpdateVM, setIsLoadingUpdateVM] = useState(false);
   const [isLoadingDeleteVM, setIsLoadingDeleteVM] = useState(false);
+  const [brandMasterOptions, setBrandMasterOptions] = useState<{ value: number; label: string }[]>([]);
   const { t } = useTranslation();
   const { idBrand, role } = useZUserProfile();
   const navigate = useNavigate();
   const { getAuth } = useAuth();
+  const { listAllBrands } = useBrandMasterResources(); // ✅ Adicionar
+
+  useEffect(() => {
+    const fetchBrandMasters = async () => {
+      const brands = await listAllBrands();
+      if (brands && brands.result) {
+        const options = brands.result
+          .filter(brand => brand.isActive && !brand.deletedAt) // Apenas ativas
+          .map(brand => ({
+            value: brand.idBrandMaster,
+            label: brand.brandName || `Brand #${brand.idBrandMaster}`,
+          }));
+        setBrandMasterOptions(options);
+      }
+    };
+    fetchBrandMasters();
+  }, []);
 
   const osNotFound = {
     idVMISO: 0,
@@ -154,6 +173,7 @@ export const useVmResource = () => {
       url: "/vm",
       data: {
         ...vm,
+        idBrandMaster: vm.idBrandMaster || idBrand,
       },
       auth,
     });
@@ -362,6 +382,7 @@ export const useVmResource = () => {
     operatingSystemOptions,
     isLoading,
     networkTypeOptions,
+    brandMasterOptions,
     isLoadingCreateVM,
     isLoadingUpdateVM,
     isLoadingDeleteVM,
