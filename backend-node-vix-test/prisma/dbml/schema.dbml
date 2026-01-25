@@ -50,6 +50,8 @@ Table vM {
   deletedAt DateTime
   os String
   brandMaster brandMaster
+  pass String
+  location ETaskLocation
 }
 
 Table user {
@@ -78,6 +80,11 @@ Enum ERole {
   admin
   manager
   member
+}
+
+Enum ETaskLocation {
+  bre_barueri
+  usa_miami
 }
 
 Ref: vM.idBrandMaster > brandMaster.idBrandMaster
