@@ -1,23 +1,19 @@
-import { useZBrandInfo } from "./useZBrandStore";
-import { useZGlobalVar } from "./useZGlobalVar";
-import { useZMyVMsList } from "./useZMyVMsList";
-import { useZUserProfile } from "./useZUserProfile";
-import { useZVM } from "./useZVM";
+import { create } from "zustand";
+interface IResetAllStates {
+  resetAllStates: () => void;
+}
 
-export const useZResetAllStates = () => {
-  const { resetAll: resetAllStates } = useZUserProfile();
-  const { resetAll: resetAllStatesBrand } = useZBrandInfo();
-  const { resetAll: resetAllStatesGlobal } = useZGlobalVar();
-  const { resetAll: resetAllStatesMyVMs } = useZMyVMsList();
-  const { resetAll: resetAllStatesVM } = useZVM();
+export const useZResetAllStates = create<IResetAllStates>(() => ({
+  resetAllStates: () => {
+    console.log("🔄 Resetando todos os estados...");
 
-  return {
-    resetAllStates: () => {
-      resetAllStates();
-      resetAllStatesBrand();
-      resetAllStatesGlobal();
-      resetAllStatesMyVMs();
-      resetAllStatesVM();
-    },
-  };
-};
+    try {
+      localStorage.removeItem("user-profile");
+      localStorage.removeItem("global-vars");
+      localStorage.removeItem("vm-filters");
+      console.log("✅ localStorage limpo");
+    } catch (error) {
+      console.error("Erro ao limpar localStorage:", error);
+    }
+  },
+}));

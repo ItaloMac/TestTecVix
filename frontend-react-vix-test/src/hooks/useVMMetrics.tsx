@@ -30,9 +30,7 @@ export const useVmMetrics = () => {
   useVmMetricsSocket({
     socket,
     onMetric: (data) => {
-      const time = new Date(
-        data.metric.timestamp
-      ).toLocaleTimeString();
+      const time = new Date(data.metric.timestamp).toLocaleTimeString();
 
       setCpuData((prev) => [
         ...prev.slice(-MAX_POINTS + 1),

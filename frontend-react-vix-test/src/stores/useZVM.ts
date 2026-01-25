@@ -56,7 +56,7 @@ interface IVMFormState extends IVMForm {
   setVmLocalization(vmLocalization: TOptions | null): void;
   setHasBackup(hasBackup: boolean): void;
   setVmNetwork(vmNetwork: IGenericOptionsTyped<ENetworkType> | null): void;
-  setVmBrandMaster(vmBrandMaster: TOptions | null): void; 
+  setVmBrandMaster(vmBrandMaster: TOptions | null): void;
   setOpenConfirm(openConfirm: boolean): void;
   setSearchMarketPlace: (str: string) => void;
   setCategory: (category: TOptions) => void;
@@ -82,7 +82,8 @@ export const useZVM = create<IVMFormState>((set) => ({
     set((state) => ({ ...state, vmLocalization })),
   setHasBackup: (hasBackup) => set((state) => ({ ...state, hasBackup })),
   setVmNetwork: (vmNetwork) => set((state) => ({ ...state, vmNetwork })),
-  setVmBrandMaster: (vmBrandMaster) => set((state) => ({ ...state, vmBrandMaster })), // ✅ Adicione esta linha
+  setVmBrandMaster: (vmBrandMaster) =>
+    set((state) => ({ ...state, vmBrandMaster })), // ✅ Adicione esta linha
   setOpenConfirm: (openConfirm) => set((state) => ({ ...state, openConfirm })),
   setSearchMarketPlace: (str) =>
     set((state) => ({ ...state, searchMarketPlace: str })),
