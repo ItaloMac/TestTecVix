@@ -84,6 +84,29 @@ export const useVmResource = () => {
     },
   ];
 
+  const operatingSystemOptions = [
+    {
+      value: "ubuntu2404",
+      label: "Ubuntu 24.04 LTS",
+    },
+    {
+      value: "centos10",
+      label: "CentOS 10",
+    },
+    {
+      value: "win2019std",
+      label: "Windows Server 2019 Standard",
+    },
+    {
+      value: "debian13",
+      label: "Debian 13",
+    },
+    {
+      value: "debian12",
+      label: "Debian 12",
+    },
+  ];
+
   const networkTypeOptions: { value: ENetworkType; label: string }[] = [
     {
       value: ENetworkType.public,
@@ -336,6 +359,7 @@ export const useVmResource = () => {
     getNetworkType,
     storageOptions,
     localizationOptions,
+    operatingSystemOptions,
     isLoading,
     networkTypeOptions,
     isLoadingCreateVM,
