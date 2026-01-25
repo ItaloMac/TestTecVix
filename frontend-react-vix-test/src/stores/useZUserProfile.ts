@@ -16,6 +16,7 @@ export interface IUserProfile {
   idBrand: number | null;
   role: TRole | null;
 }
+
 const INIT_STATE: IUserProfile = {
   idUser: null,
   profileImgUrl: null,
@@ -27,27 +28,79 @@ const INIT_STATE: IUserProfile = {
   idBrand: null,
   lastLoginDate: "",
   role: null,
+  isActive: false,
 };
 
 interface IUserProfileState extends IUserProfile {
   setUser: (user: Partial<IUserProfile>) => void;
-  setImage: ({
-    imageUrl,
-    objectName,
-  }: {
-    imageUrl: string;
-    objectName: string;
-  }) => void;
-  resetAll: () => void;
+  setAccessToken: (token: string) => void;
+  setRole: (role: TRole | null) => void;
+  setIdBrand: (idBrand: number | null) => void;
+  setIdUser: (idUser: string) => void;
+  setUsername: (username: string) => void;
+  setUserEmail: (userEmail: string) => void;
+  clearUser: () => void;
+  isLogged: boolean;
 }
-const middle = middlewareLocalStorage<IUserProfileState>("userProfile");
 
 export const useZUserProfile = create<IUserProfileState>()(
-  middle((set) => ({
-    ...INIT_STATE,
-    setUser: (user) => set((state) => ({ ...state, ...user })),
-    setImage: ({ imageUrl, objectName }) =>
-      set((state) => ({ ...state, imageUrl, objectName })),
-    resetAll: () => set((state) => ({ ...state, ...INIT_STATE })),
-  })),
+  middlewareLocalStorage<IUserProfileState>("user-profile")(
+    (set, get) => ({
+      ...INIT_STATE,
+      
+      get isLogged() {
+        const state = get();
+        return Boolean(state.token && state.idUser);
+      },
+
+      setUser: (user) => {
+        set((state) => {
+          const newState = { ...state, ...user };
+          console.log("Usuário atualizado:", {
+            idUser: newState.idUser,
+            username: newState.username,
+            hasToken: !!newState.token,
+            role: newState.role,
+          });
+          return newState;
+        });
+      },
+
+      setAccessToken: (token) => {
+        set((state) => {
+          return { ...state, token };
+        });
+      },
+
+      setRole: (role) => {
+        set((state) => {
+          return { ...state, role };
+        });
+      },
+
+      setIdBrand: (idBrand) => {
+        set((state) => {
+          return { ...state, idBrand };
+        });
+      },
+
+      setIdUser: (idUser) => {
+        set((state) => {
+          return { ...state, idUser };
+        });
+      },
+
+      setUsername: (username) => {
+        set((state) => ({ ...state, username }));
+      },
+
+      setUserEmail: (userEmail) => {
+        set((state) => ({ ...state, userEmail }));
+      },
+
+      clearUser: () => {
+        set(INIT_STATE);
+      },
+    })
+  )
 );

@@ -31,7 +31,7 @@ export const useVmResource = () => {
   const { idBrand, role } = useZUserProfile();
   const navigate = useNavigate();
   const { getAuth } = useAuth();
-  const { listAllBrands } = useBrandMasterResources(); // ✅ Adicionar
+  const { listAllBrands } = useBrandMasterResources(); 
 
   useEffect(() => {
     const fetchBrandMasters = async () => {
@@ -295,6 +295,30 @@ export const useVmResource = () => {
     return;
   };
 
+  const updateVMData = async (data: { idVM: number } & Partial<IVMResource>) => {
+    const { idVM, ...vmData } = data;
+    const auth = await getAuth();
+    setIsLoadingUpdateVM(true);
+    
+    const response = await api.put<IVMCreatedResponse>({
+      url: `/vm/${idVM}`,
+      data: {
+        ...vmData,
+        idBrandMaster: vmData.idBrandMaster || idBrand,
+      },
+      auth,
+    });
+
+    setIsLoadingUpdateVM(false);
+    if (response.error) {
+      toast.error(response.message);
+      return;
+    }
+
+    toast.success(t("createVm.updateVmSuccess"));
+    return response.data;
+  };
+
   const deleteVM = async (idVM: number) => {
     if (role !== "admin") return toast.error(t("generic.errorOlnlyAdmin"));
     if (!idVM) return;
@@ -367,12 +391,39 @@ export const useVmResource = () => {
     return Boolean(response.data);
   };
 
+  const stopVm = async (idVM: number) => {
+    const auth = await getAuth();
+    const response = await api.post<IVMCreatedResponse>({
+      url: `/vm/${idVM}/stop`,
+      auth,
+    });
+    if (response.error) {
+      toast.error(response.message);
+      return;
+    }
+    toast.success(t("vmDetails.stopVmSuccess"));
+    return;
+  };
+
+  const startVm = async (idVM: number) => {
+    const auth = await getAuth();
+    const response = await api.post<IVMCreatedResponse>({
+      url: `/vm/${idVM}/start`,
+      auth,
+    });
+    if (response.error) {
+      toast.error(response.message);
+      return;
+    }
+  }
+
   return {
     createVm,
     updateNameVm,
     updateDiskSizeVm,
     getVMById,
     updateVM,
+    updateVMData,
     validPassword,
     deleteVM,
     getOS,
@@ -389,5 +440,7 @@ export const useVmResource = () => {
     getOSDeletedLabel,
     monitoringVMStatus,
     updateVMStatus,
+    stopVm,
+    startVm,
   };
 };

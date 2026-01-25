@@ -15,7 +15,7 @@ interface IPayload {
   isActive?: boolean | null;
 }
 
-const expiresIn: SignOptions["expiresIn"] = "1h";
+const expiresIn: SignOptions["expiresIn"] = "7d";
 
 export const genToken = (payload: IPayload) => {
   return jwt.sign(payload, secret, {
