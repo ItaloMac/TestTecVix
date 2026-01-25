@@ -46,4 +46,10 @@ export class VMController {
     const result = await this.vMService.stopVM(Number(idVM));
     return res.status(STATUS_CODE.OK).json(result);
   }
+
+  async metrics(req: CustomRequest<unknown>, res: Response) {
+    const { idVM } = req.params;
+    const result = await this.vMService.getMetricsByVM(Number(idVM));
+    return res.status(200).json(result);
+  }
 }

@@ -6,6 +6,7 @@ import { STATUS_CODE } from "../constants/statusCode";
 import { vMUpdatedSchema } from "../types/validations/VM/updateVM";
 import { vmListAllSchema } from "../types/validations/VM/vmListAll";
 import { getIO } from "../socket";
+import { generateVMMetricsHistory } from "../mocks/vmMetrics.mock";
 
 export class VMService {
   constructor() {}
@@ -148,5 +149,13 @@ export class VMService {
     });
 
     return updatedVM;
+  }
+
+  async getMetricsByVM(idVM: number) {
+    return {
+      idVM,
+      vmName: `VM-${idVM}`,
+      metrics: generateVMMetricsHistory(),
+    };
   }
 }
