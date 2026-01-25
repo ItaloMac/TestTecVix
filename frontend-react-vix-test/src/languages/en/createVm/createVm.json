@@ -13,6 +13,7 @@
   "userPassword": "Your user password",
   "sampleName": "Example: VM 1 ...",
   "network": "Network",
+  "operatingSystem": "Operating System (OS)",
   "operationalSystem": "Operating System (OS)",
   "linux": "Linux",
   "windows": "Windows",

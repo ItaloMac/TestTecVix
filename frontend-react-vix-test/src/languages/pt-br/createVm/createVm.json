@@ -13,6 +13,7 @@
   "userPassword": "Sua senha de usuário",
   "sampleName": "Exemplo: VM 1 ...",
   "network": "Rede",
+  "operatingSystem": "Sistema Operacional (SO)",
   "operationalSystem": "Sistema Operacional (SOP)",
   "linux": "Linux",
   "windows": "Windows",
