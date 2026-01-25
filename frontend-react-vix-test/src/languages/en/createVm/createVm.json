@@ -15,6 +15,7 @@
   "network": "Network",
   "operatingSystem": "Operating System (OS)",
   "operationalSystem": "Operating System (OS)",
+  "brandMaster": "Brand / Master",
   "linux": "Linux",
   "windows": "Windows",
   "ubuntuServer": "Ubuntu Server",

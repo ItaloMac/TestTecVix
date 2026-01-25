@@ -42,6 +42,8 @@ export const FormVM = () => {
     setHasBackup,
     vmNetwork,
     setVmNetwork,
+    vmBrandMaster,
+    setVmBrandMaster,
     openConfirm,
     setOpenConfirm,
   } = useZVM();
@@ -53,6 +55,7 @@ export const FormVM = () => {
     localizationOptions,
     operatingSystemOptions,
     networkTypeOptions,
+    brandMasterOptions,
     isLoadingCreateVM,
   } = useVmResource();
 
@@ -78,6 +81,7 @@ export const FormVM = () => {
     setVmLocalization(null);
     setHasBackup(false);
     setVmNetwork(networkTypeOptions[0]);
+    setVmBrandMaster(null);
   };
 
   const handleCreateVm = async () => {
@@ -92,6 +96,7 @@ export const FormVM = () => {
       vmDisk,
       vmStorageType,
       vmLocalization,
+      idBrandMaster: vmBrandMaster?.value as number,
     };
 
     const isValidPass = validPassword(vmPassword);
@@ -107,6 +112,7 @@ export const FormVM = () => {
       hasBackup: hasBackup,
       os: String(vmSO?.value) || "",
       pass: vmPassword,
+      idBrandMaster: vmBrandMaster?.value as number,
     });
   };
 
@@ -199,17 +205,36 @@ export const FormVM = () => {
             borderColor: theme[mode].grayLight,
           }}
         />
-        <LabelInputVM
-          onChange={setVmName}
-          value={vmName}
-          label={t("createVm.vmName")}
-          placeholder={t("createVm.sampleName")}
-          containerSx={{
+        
+        {/* VM Name e Brand Master lado a lado */}
+        <Stack
+          sx={{
+            gap: "24px",
             "@media (min-width: 660px)": {
-              maxWidth: "288px",
+              flexDirection: "row",
             },
           }}
-        />
+        >
+          <LabelInputVM
+            onChange={setVmName}
+            value={vmName}
+            label={t("createVm.vmName")}
+            placeholder={t("createVm.sampleName")}
+            containerSx={{
+              "@media (min-width: 660px)": {
+                maxWidth: "50%",
+              },
+            }}
+          />
+          
+          <DropDowText
+            label={t("createVm.brandMaster")}
+            data={brandMasterOptions}
+            value={vmBrandMaster}
+            onChange={(val) => setVmBrandMaster(val as TOptionsTyped<number>)}
+          />
+        </Stack>
+
         {/* Location and System */}
         <Stack
           sx={{

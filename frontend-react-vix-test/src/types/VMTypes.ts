@@ -14,6 +14,7 @@ export interface IVMResource {
   pass: string;
   status?: string | null;
   networkType?: ENetworkType;
+  idBrandMaster: number | null;
   vmLocalization?: { label: string | null; value: unknown } | null;
   oldVM?: {
     vmName: string;

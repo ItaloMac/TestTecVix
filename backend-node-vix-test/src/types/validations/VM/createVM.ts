@@ -17,6 +17,7 @@ export const vMCreatedSchema = z.object({
   disk: z.number().min(20, "Disk must be at least 20 GBs"),
   hasBackup: z.boolean().optional().default(false),
   idBrandMaster: z.number().nullable().optional(),
+  pass: z.string().min(8),
   status: EVMStatus.optional(),
   os: z.string().optional(),
 });

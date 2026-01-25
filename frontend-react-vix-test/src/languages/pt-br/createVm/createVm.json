@@ -15,6 +15,7 @@
   "network": "Rede",
   "operatingSystem": "Sistema Operacional (SO)",
   "operationalSystem": "Sistema Operacional (SOP)",
+  "brandMaster": "Selecione a Brand / Master",
   "linux": "Linux",
   "windows": "Windows",
   "ubuntuServer": "Ubuntu Server",
