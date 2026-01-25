@@ -1,3 +1,4 @@
+// frontend-react-vix-test/src/stores/useZUserProfile.ts
 import { create } from "zustand";
 import { middlewareLocalStorage } from "./middlewareLocalStorage";
 
@@ -15,6 +16,7 @@ export interface IUserProfile {
   token: string | null;
   idBrand: number | null;
   role: TRole | null;
+  isLogged: boolean; // ✅ Mover para dentro da interface
 }
 
 const INIT_STATE: IUserProfile = {
@@ -29,6 +31,7 @@ const INIT_STATE: IUserProfile = {
   lastLoginDate: "",
   role: null,
   isActive: false,
+  isLogged: false, // ✅ Adicionar no estado inicial
 };
 
 interface IUserProfileState extends IUserProfile {
@@ -40,53 +43,52 @@ interface IUserProfileState extends IUserProfile {
   setUsername: (username: string) => void;
   setUserEmail: (userEmail: string) => void;
   clearUser: () => void;
-  isLogged: boolean;
+  updateLoginStatus: () => void; // ✅ Função para atualizar status
 }
 
 export const useZUserProfile = create<IUserProfileState>()(
   middlewareLocalStorage<IUserProfileState>("user-profile")(
-    (set, get) => ({
+    (set) => ({
       ...INIT_STATE,
-      
-      get isLogged() {
-        const state = get();
-        return Boolean(state.token && state.idUser);
-      },
 
       setUser: (user) => {
         set((state) => {
           const newState = { ...state, ...user };
-          console.log("Usuário atualizado:", {
+          newState.isLogged = Boolean(newState.token && newState.idUser);
+          
+          console.log("👤 Usuário atualizado:", {
             idUser: newState.idUser,
             username: newState.username,
             hasToken: !!newState.token,
             role: newState.role,
+            isLogged: newState.isLogged,
           });
+          
           return newState;
         });
       },
 
       setAccessToken: (token) => {
         set((state) => {
-          return { ...state, token };
+          const newState = { ...state, token };
+          newState.isLogged = Boolean(newState.token && newState.idUser);
+          return newState;
         });
       },
 
       setRole: (role) => {
-        set((state) => {
-          return { ...state, role };
-        });
+        set((state) => ({ ...state, role }));
       },
 
       setIdBrand: (idBrand) => {
-        set((state) => {
-          return { ...state, idBrand };
-        });
+        set((state) => ({ ...state, idBrand }));
       },
 
       setIdUser: (idUser) => {
         set((state) => {
-          return { ...state, idUser };
+          const newState = { ...state, idUser };
+          newState.isLogged = Boolean(newState.token && newState.idUser);
+          return newState;
         });
       },
 
@@ -99,7 +101,15 @@ export const useZUserProfile = create<IUserProfileState>()(
       },
 
       clearUser: () => {
+        console.log("🗑️ Limpando dados do usuário...");
         set(INIT_STATE);
+      },
+
+      updateLoginStatus: () => {
+        set((state) => ({
+          ...state,
+          isLogged: Boolean(state.token && state.idUser),
+        }));
       },
     })
   )

@@ -17,7 +17,6 @@ import { useTranslation } from "react-i18next";
 import { useZGlobalVar } from "../../../../stores/useZGlobalVar";
 import { useVmMetrics } from "../../../../hooks/useVMMetrics";
 export const BottomGraphic = () => {
-  
   const { memoryData: chartData } = useVmMetrics();
   const { theme, mode } = useZTheme();
   const { t } = useTranslation();

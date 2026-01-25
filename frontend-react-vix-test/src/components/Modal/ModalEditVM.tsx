@@ -47,7 +47,7 @@ export const ModalEditVM = ({
   const [ram, setRam] = useState(initialValues.memory);
   const [disk, setDisk] = useState(initialValues.disk);
   const [backupEnabled, setBackupEnabled] = useState(
-    initialValues.backupEnabled
+    initialValues.backupEnabled,
   );
 
   const handleSave = async () => {
@@ -213,7 +213,9 @@ export const ModalEditVM = ({
                 borderRadius: "12px",
               }}
               text={
-                <TextRob14FontXsB sx={{ fontSize: "12px", color: theme[mode].gray }}>
+                <TextRob14FontXsB
+                  sx={{ fontSize: "12px", color: theme[mode].gray }}
+                >
                   {t("generic.cancel")}
                 </TextRob14FontXsB>
               }

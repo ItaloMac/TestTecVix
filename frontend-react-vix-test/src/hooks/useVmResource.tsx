@@ -26,20 +26,22 @@ export const useVmResource = () => {
   const [isLoadingCreateVM, setIsLoadingCreateVM] = useState(false);
   const [isLoadingUpdateVM, setIsLoadingUpdateVM] = useState(false);
   const [isLoadingDeleteVM, setIsLoadingDeleteVM] = useState(false);
-  const [brandMasterOptions, setBrandMasterOptions] = useState<{ value: number; label: string }[]>([]);
+  const [brandMasterOptions, setBrandMasterOptions] = useState<
+    { value: number; label: string }[]
+  >([]);
   const { t } = useTranslation();
   const { idBrand, role } = useZUserProfile();
   const navigate = useNavigate();
   const { getAuth } = useAuth();
-  const { listAllBrands } = useBrandMasterResources(); 
+  const { listAllBrands } = useBrandMasterResources();
 
   useEffect(() => {
     const fetchBrandMasters = async () => {
       const brands = await listAllBrands();
       if (brands && brands.result) {
         const options = brands.result
-          .filter(brand => brand.isActive && !brand.deletedAt) // Apenas ativas
-          .map(brand => ({
+          .filter((brand) => brand.isActive && !brand.deletedAt) // Apenas ativas
+          .map((brand) => ({
             value: brand.idBrandMaster,
             label: brand.brandName || `Brand #${brand.idBrandMaster}`,
           }));
@@ -295,11 +297,13 @@ export const useVmResource = () => {
     return;
   };
 
-  const updateVMData = async (data: { idVM: number } & Partial<IVMResource>) => {
+  const updateVMData = async (
+    data: { idVM: number } & Partial<IVMResource>,
+  ) => {
     const { idVM, ...vmData } = data;
     const auth = await getAuth();
     setIsLoadingUpdateVM(true);
-    
+
     const response = await api.put<IVMCreatedResponse>({
       url: `/vm/${idVM}`,
       data: {
@@ -415,7 +419,7 @@ export const useVmResource = () => {
       toast.error(response.message);
       return;
     }
-  }
+  };
 
   return {
     createVm,

@@ -205,7 +205,7 @@ export const FormVM = () => {
             borderColor: theme[mode].grayLight,
           }}
         />
-        
+
         {/* VM Name e Brand Master lado a lado */}
         <Stack
           sx={{
@@ -226,7 +226,7 @@ export const FormVM = () => {
               },
             }}
           />
-          
+
           <DropDowText
             label={t("createVm.brandMaster")}
             data={brandMasterOptions}

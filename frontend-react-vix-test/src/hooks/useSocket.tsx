@@ -5,14 +5,13 @@ import { useAuth } from "./useAuth";
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL;
 
 export const useSocket = (): Socket | null => {
-    const socketRef = useRef<Socket | null>(null);
-    const { getAuth } = useAuth();
+  const socketRef = useRef<Socket | null>(null);
+  const { getAuth } = useAuth();
 
   useEffect(() => {
     const connectSocket = async () => {
       const auth = await getAuth();
       if (!auth?.Authorization) return;
-
 
       // evita reconectar se já existir
       if (socketRef.current?.connected) return;
@@ -28,10 +27,10 @@ export const useSocket = (): Socket | null => {
     connectSocket();
 
     return () => {
-        socketRef.current?.disconnect();
-        socketRef.current = null;
-      };
-    }, []);
-  
-    return socketRef.current;
-  };
+      socketRef.current?.disconnect();
+      socketRef.current = null;
+    };
+  }, []);
+
+  return socketRef.current;
+};
