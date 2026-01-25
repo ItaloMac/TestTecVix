@@ -50,6 +50,13 @@ const socketSetup = (server: http.Server) => {
         });
       });
 
+      socket.on("vm:metrics:subscribe", ({ idVM }) => {
+        socket.join(`vm:${idVM}`);
+      });
+      socket.on("vm:metrics:unsubscribe", ({ idVM }) => {
+        socket.leave(`vm:${idVM}`);
+      });
+
       socket.on("disconnect", async (reason) => {
         console.log("Socket desconectado:", reason);
       });

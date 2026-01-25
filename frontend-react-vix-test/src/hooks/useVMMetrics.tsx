@@ -1,68 +1,54 @@
 import { useEffect, useState } from "react";
-import { api } from "../services/api";
-import { useAuth } from "./useAuth";
-import { useZGlobalVar } from "../stores/useZGlobalVar";
 import { IFormatData } from "../types/socketType";
+import { useVmMetricsHttp } from "./useVMMetricsHttp";
+import { useVmMetricsSocket } from "./useVMMetricsSocket";
+import { useSocket } from "./useSocket";
 
-interface IVmMetric {
-  timestamp: string;
-  cpu: number;
-  memory: number;
-}
-
-interface IVmMetricsResponse {
-  idVM: number;
-  vmName: string;
-  metrics: IVmMetric[];
-}
+const MAX_POINTS = 20;
 
 export const useVmMetrics = () => {
+  const socket = useSocket();
+
+  const {
+    cpuData: initialCpuData,
+    memoryData: initialMemoryData,
+    isLoading,
+  } = useVmMetricsHttp();
+
   const [cpuData, setCpuData] = useState<IFormatData[]>([]);
   const [memoryData, setMemoryData] = useState<IFormatData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
 
-  const { currentIdVM } = useZGlobalVar();
-  const { getAuth } = useAuth();
-
-  const fetchMetrics = async () => {
-    if (!currentIdVM) return;
-
-    setIsLoading(true);
-    const auth = await getAuth();
-
-    const response = await api.get<IVmMetricsResponse>({
-      url: `/vm/${currentIdVM}/metrics`,
-      auth,
-    });
-
-    setIsLoading(false);
-
-    if (response.error || !response.data) {
-      setCpuData([]);
-      setMemoryData([]);
-      return;
-    }
-
-    const { metrics } = response.data;
-
-    setCpuData(
-      metrics.map((item) => ({
-        time: new Date(item.timestamp).toLocaleTimeString(),
-        value: item.cpu,
-      })),
-    );
-
-    setMemoryData(
-      metrics.map((item) => ({
-        time: new Date(item.timestamp).toLocaleTimeString(),
-        value: item.memory,
-      })),
-    );
-  };
-
+  // Snapshot inicial via HTTP
   useEffect(() => {
-    fetchMetrics();
-  }, [currentIdVM]);
+    if (!isLoading) {
+      setCpuData(initialCpuData);
+      setMemoryData(initialMemoryData);
+    }
+  }, [initialCpuData, initialMemoryData, isLoading]);
 
-  return { cpuData, memoryData, isLoading };
+  // Realtime via socket
+  useVmMetricsSocket({
+    socket,
+    onMetric: (data) => {
+      const time = new Date(
+        data.metric.timestamp
+      ).toLocaleTimeString();
+
+      setCpuData((prev) => [
+        ...prev.slice(-MAX_POINTS + 1),
+        { time, value: data.metric.cpu },
+      ]);
+
+      setMemoryData((prev) => [
+        ...prev.slice(-MAX_POINTS + 1),
+        { time, value: data.metric.memory },
+      ]);
+    },
+  });
+
+  return {
+    cpuData,
+    memoryData,
+    isLoading,
+  };
 };
