@@ -37,6 +37,7 @@ export class AuthService {
 
   async loginUser(date: TLoginUser) {
     const user = await this.userModel.getByEmail(date.email);
+
     if (!user) {
       throw new AppError(
         ERROR_MESSAGE.INVALID_CREDENTIALS,
@@ -53,6 +54,10 @@ export class AuthService {
       );
     }
 
+    if (!user.isActive) {
+      throw new AppError(ERROR_MESSAGE.USER_NOT_ACTIVE, STATUS_CODE.FORBIDDEN);
+    }
+
     const token = genToken({
       sub: user.idUser.toString(),
       role: user.role,
@@ -60,6 +65,20 @@ export class AuthService {
       isActive: user.isActive,
     });
 
-    return { token };
+    return {
+      token,
+      user: {
+        idUser: user.idUser,
+        username: user.username,
+        email: user.email,
+        role: user.role,
+        isActive: user.isActive,
+        idBrandMaster: user.idBrandMaster,
+        profileImgUrl: user.profileImgUrl,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt,
+        deletedAt: user.deletedAt,
+      },
+    };
   }
 }

@@ -15,7 +15,7 @@ export class AuthController {
   }
 
   async loginUser(req: CustomRequest<unknown>, res: Response) {
-    const { token } = await this.authService.loginUser(req.body);
-    return res.status(STATUS_CODE.OK).json({ token });
+    const result = await this.authService.loginUser(req.body);
+    return res.status(STATUS_CODE.OK).json(result);
   }
 }
