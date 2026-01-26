@@ -45,7 +45,7 @@ export const FormEditVM = ({ onClose }: IProps) => {
 
   const { statusHashMap } = useStatusInfo();
   const { currentVM, setCurrentVM } = useZMyVMsList();
-  
+
   const [vmPassword, setVmPassword] = useState(currentVM.pass || "");
   const [vmName, setVmName] = useState(currentVM.vmName || "");
   const [vmSO, setVmSO] = useState<TOptions>({
@@ -66,7 +66,7 @@ export const FormEditVM = ({ onClose }: IProps) => {
   const [hasBackup, setHasBackup] = useState(currentVM.hasBackup || false);
   const [vmBrandMaster, setVmBrandMaster] = useState<TOptions>(() => {
     const currentBrand = brandMasterOptions.find(
-      (brand) => brand.value === currentVM.idBrandMaster
+      (brand) => brand.value === currentVM.idBrandMaster,
     );
     return currentBrand
       ? { label: currentBrand.label, value: currentBrand.value }
@@ -94,12 +94,12 @@ export const FormEditVM = ({ onClose }: IProps) => {
     setHasBackup(currentVM.hasBackup);
     setStatus(currentVM.status);
     const currentBrand = brandMasterOptions.find(
-      (brand) => brand.value === currentVM.idBrandMaster
+      (brand) => brand.value === currentVM.idBrandMaster,
     );
     setVmBrandMaster(
       currentBrand
         ? { label: currentBrand.label, value: currentBrand.value }
-        : null
+        : null,
     );
     onClose();
   };
@@ -120,7 +120,7 @@ export const FormEditVM = ({ onClose }: IProps) => {
       pass: vmPassword,
       idBrandMaster: Number(vmBrandMaster?.value) || currentVM.idBrandMaster,
     });
-    
+
     onClose(true);
   };
 

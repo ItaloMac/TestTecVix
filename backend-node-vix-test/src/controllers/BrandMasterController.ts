@@ -24,11 +24,7 @@ export class BrandMasterController {
   }
 
   async createNewBrandMaster(req: CustomRequest<unknown>, res: Response) {
-    const user = req.user as user;
-    const result = await this.brandMasterService.createNewBrandMaster(
-      req.body,
-      user,
-    );
+    const result = await this.brandMasterService.createNewBrandMaster(req.body);
     return res.status(STATUS_CODE.CREATED).json(result);
   }
 
@@ -44,11 +40,9 @@ export class BrandMasterController {
   }
 
   async deleteBrandMaster(req: CustomRequest<unknown>, res: Response) {
-    const user = req.user as user;
     const { idBrandMaster } = req.params;
     const result = await this.brandMasterService.deleteBrandMaster(
       Number(idBrandMaster),
-      user,
     );
     return res.status(STATUS_CODE.OK).json(result);
   }

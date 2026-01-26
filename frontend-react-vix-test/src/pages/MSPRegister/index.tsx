@@ -16,13 +16,17 @@ import { ModalDeleteVMsFromMSP } from "./ModalDeleteVMsFromMSP";
 import { useBrandMasterResources } from "../../hooks/useBrandMasterResources";
 import { AbsoluteBackDrop } from "../../components/AbsoluteBackDrop";
 import { useVmResource } from "../../hooks/useVmResource";
+import { MspStepOne } from "./MspStepOne";
 
 export const MSPRegisterPage = () => {
   const { theme, mode } = useZTheme();
+  const { t } = useTranslation();
+
   const {
     activeStep,
     modalOpen,
     mspToBeDeleted,
+    enterOnEditing,
     setModalOpen,
     setMspToBeDeleted,
     setActiveStep,
@@ -33,9 +37,10 @@ export const MSPRegisterPage = () => {
     setBrandMasterDeleted,
     setVmsToBeDeleted,
   } = useZMspRegisterPage();
-  const { t } = useTranslation();
+
   const { isLoading } = useBrandMasterResources();
   const { isLoadingDeleteVM, deleteVM } = useVmResource();
+
   const [openModalUserNotCreated, setOpenModalUserNotCreated] = useState(false);
 
   const resetAllStepStates = () => {
@@ -47,7 +52,6 @@ export const MSPRegisterPage = () => {
   const handleCancelAfterDeleteMSP = () => {
     setMspToBeDeleted(null);
     setModalOpen(null);
-    setMspToBeDeleted(null);
     setBrandMasterDeleted(null);
     setVmsToBeDeleted([]);
     resetAllStepStates();
@@ -103,17 +107,9 @@ export const MSPRegisterPage = () => {
           />
         </Box>
       }
-      //  sx= estilização do componente pai
-      // children= elementos do componente
-      // className= estilização do componente
-      // isLoading= ativa um loaing na tela
-      // title= componente do titulo
-      // subtitle= componente do subtitulo
-      // keepSubtitle = false= mantem o subtitulo no caso de tela mobile ou pequena
-      // sxContainer= estilização do componente children
-      // sxTitleSubTitle= estilização do componente title e subtitle
     >
-      {Boolean(isLoading || isLoadingDeleteVM) && <AbsoluteBackDrop open />}
+      {(isLoading || isLoadingDeleteVM) && <AbsoluteBackDrop open />}
+
       <Stack
         sx={{
           width: "100%",
@@ -122,50 +118,56 @@ export const MSPRegisterPage = () => {
           boxSizing: "border-box",
         }}
       >
-        {
-          <Stack
-            sx={{
-              background: theme[mode].mainBackground,
-              borderRadius: "16px",
-              width: "100%",
-              padding: "24px",
-              boxSizing: "border-box",
-            }}
-          >
-            <Stack
-              sx={{
-                gap: "40px",
-              }}
-            >
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                  gap: "24px",
-                }}
-              >
-                <TextRob16Font1S
+        <Stack
+          sx={{
+            background: theme[mode].mainBackground,
+            borderRadius: "16px",
+            width: "100%",
+            padding: "24px",
+            boxSizing: "border-box",
+          }}
+        >
+          <Stack sx={{ gap: "40px" }}>
+            {/* 🔹 LISTAGEM */}
+            {!enterOnEditing && (
+              <>
+                <Box
                   sx={{
-                    color: theme[mode].black,
-                    fontSize: "16px",
-                    fontWeight: 500,
-                    lineHeight: "24px",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: "24px",
                   }}
                 >
-                  {t("mspRegister.tableTitle")}
-                </TextRob16Font1S>
-                <MspTableFilters />
-              </Box>
-              <MspTable />
-            </Stack>
+                  <TextRob16Font1S
+                    sx={{
+                      color: theme[mode].black,
+                      fontSize: "16px",
+                      fontWeight: 500,
+                      lineHeight: "24px",
+                    }}
+                  >
+                    {t("mspRegister.tableTitle")}
+                  </TextRob16Font1S>
+
+                  <MspTableFilters />
+                </Box>
+
+                <MspTable />
+              </>
+            )}
+
+            {/* 🔹 FORMULÁRIO (CRIAR / EDITAR) */}
+            {enterOnEditing && <MspStepOne />}
           </Stack>
-        }
+        </Stack>
       </Stack>
+
+      {/* 🔹 MODAIS */}
       {modalOpen !== null && (
         <Modal
-          open={modalOpen !== null}
+          open
           onClose={() => setModalOpen(null)}
           sx={{
             display: "flex",
@@ -180,6 +182,7 @@ export const MSPRegisterPage = () => {
                 onClose={() => setModalOpen(null)}
               />
             )}
+
             {modalOpen === "deletedMsp" && mspToBeDeleted && (
               <ModalDeleteMsp
                 mspToDelete={mspToBeDeleted}
@@ -192,6 +195,7 @@ export const MSPRegisterPage = () => {
           </div>
         </Modal>
       )}
+
       {openModalUserNotCreated && (
         <ModalUSerNotCreated
           open={openModalUserNotCreated}
@@ -201,6 +205,7 @@ export const MSPRegisterPage = () => {
           }}
         />
       )}
+
       {Boolean(brandMasterDeleted) && (
         <ModalDeleteVMsFromMSP
           onClose={handleCancelAfterDeleteMSP}
