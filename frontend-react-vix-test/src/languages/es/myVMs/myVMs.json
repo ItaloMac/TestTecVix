@@ -15,5 +15,18 @@
   "active": "Activa",
   "inactive": "Inactiva",
   "onlyMyVms": "Solo mis máquinas virtuales",
-  "onlyMSPVms": "Solo máquinas virtuales del MSP"
+  "onlyMSPVms": "Solo máquinas virtuales del MSP",
+  "alerts": {
+    "vmStatusChange": "Cambiar Estado de VM",
+    "alertStopVM": "¿Está seguro de que desea detener esta VM?",
+    "alertStartVM": "¿Está seguro de que desea iniciar esta VM?",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "stopping": "Deteniendo...",
+    "starting": "Iniciando...",
+    "successStop": "¡VM detenida exitosamente!",
+    "successStart": "¡VM iniciada exitosamente!",
+    "errorStop": "Error al detener la VM. Inténtelo de nuevo.",
+    "errorStart": "Error al iniciar la VM. Inténtelo de nuevo."
+  }
 }

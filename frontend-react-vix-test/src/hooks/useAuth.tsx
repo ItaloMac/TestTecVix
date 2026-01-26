@@ -12,32 +12,27 @@ export const useAuth = () => {
       const isExpired = payload.exp * 1000 < Date.now();
       return isExpired;
     } catch (error) {
-      console.error("❌ Erro ao verificar expiração do token:", error);
+      console.error("Erro ao verificar expiração do token:", error);
       return true;
     }
   };
 
   const getAuth = () => {
-    console.log("🔍 Verificando autenticação:", {
+    console.log("Verificando autenticação:", {
       hasToken: !!token,
       hasIdUser: !!idUser,
       isLogged,
     });
 
-    // ✅ Verificação simples e direta
     if (!token || !idUser || !isLogged) {
-      console.error("❌ Dados de auth ausentes");
-      return null; // ✅ Não fazer logout aqui, deixar para quem chama
+      return null; 
     }
 
-    // ✅ Verificar se token expirou
     if (isTokenExpired(token)) {
-      console.error("❌ Token expirado");
       goLogout();
       return null;
     }
 
-    console.log("✅ Auth válida, retornando token");
     return { Authorization: `Bearer ${token}` };
   };
 

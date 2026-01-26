@@ -15,5 +15,18 @@
   "active": "Active",
   "inactive": "Inactive",
   "onlyMyVms": "Only my VMs",
-  "onlyMSPVms": "Only MSP VMs"
+  "onlyMSPVms": "Only MSP VMs",
+  "alerts": {
+    "vmStatusChange": "Change VM Status",
+    "alertStopVM": "Are you sure you want to stop this VM?",
+    "alertStartVM": "Are you sure you want to start this VM?",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "stopping": "Stopping...",
+    "starting": "Starting...",
+    "successStop": "VM stopped successfully!",
+    "successStart": "VM started successfully!",
+    "errorStop": "Error stopping VM. Please try again.",
+    "errorStart": "Error starting VM. Please try again."
+  }
 }
