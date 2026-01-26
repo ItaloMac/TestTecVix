@@ -127,9 +127,7 @@ export const ModalStartVM = ({ idVM, onConfirm, onCancel, vmName }: IProps) => {
               handleRestore={handleCancel}
               handleSave={handleConfirm}
               sxButtonSave={{
-                background: isSubmitting
-                  ? theme[mode].gray
-                  : theme[mode].blue,
+                background: isSubmitting ? theme[mode].gray : theme[mode].blue,
                 color: theme[mode].btnText,
                 opacity: isSubmitting ? 0.7 : 1,
                 cursor: isSubmitting ? "not-allowed" : "pointer",
@@ -140,9 +138,7 @@ export const ModalStartVM = ({ idVM, onConfirm, onCancel, vmName }: IProps) => {
                 },
               }}
               sxButtonRestore={{
-                color: isSubmitting
-                  ? theme[mode].gray
-                  : theme[mode].blueDark,
+                color: isSubmitting ? theme[mode].gray : theme[mode].blueDark,
                 borderColor: isSubmitting
                   ? theme[mode].gray
                   : theme[mode].blueDark,
@@ -152,9 +148,7 @@ export const ModalStartVM = ({ idVM, onConfirm, onCancel, vmName }: IProps) => {
                   borderColor: isSubmitting
                     ? theme[mode].gray
                     : theme[mode].blue,
-                  color: isSubmitting
-                    ? theme[mode].gray
-                    : theme[mode].blue,
+                  color: isSubmitting ? theme[mode].gray : theme[mode].blue,
                 },
               }}
             />

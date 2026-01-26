@@ -20,9 +20,9 @@ interface IProps {
 export const ModalStopVM = ({ idVM, onConfirm, onCancel, vmName }: IProps) => {
   const { mode, theme } = useZTheme();
   const { t } = useTranslation();
-  
+
   const { isLoading, stopVm } = useVmResource();
-  
+
   const [vmID, setVmID] = useState(idVM);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -63,7 +63,7 @@ export const ModalStopVM = ({ idVM, onConfirm, onCancel, vmName }: IProps) => {
   return (
     <>
       {showLoading && <AbsoluteBackDrop open={showLoading} />}
-      
+
       <ModalSimple
         sx={{
           maxWidth: "600px",
@@ -86,8 +86,7 @@ export const ModalStopVM = ({ idVM, onConfirm, onCancel, vmName }: IProps) => {
                 fontWeight: "500",
                 lineHeight: "16px",
               }}
-            >
-            </TextRob16FontL>
+            ></TextRob16FontL>
           </Stack>
         }
         content={
@@ -110,9 +109,13 @@ export const ModalStopVM = ({ idVM, onConfirm, onCancel, vmName }: IProps) => {
                 {`#${vmID}${vmName ? ` - ${vmName}` : ""}`}
               </span>
             </TextRob16FontL>
-            
+
             <CTAsDoubleButtons
-              labelSave={isSubmitting ? t("myVMs.alerts.stopping") : t("myVMs.alerts.confirm")}
+              labelSave={
+                isSubmitting
+                  ? t("myVMs.alerts.stopping")
+                  : t("myVMs.alerts.confirm")
+              }
               labelRestore={t("myVMs.alerts.cancel")}
               handleRestore={handleCancel}
               handleSave={handleConfirm}
@@ -122,16 +125,22 @@ export const ModalStopVM = ({ idVM, onConfirm, onCancel, vmName }: IProps) => {
                 opacity: isSubmitting ? 0.7 : 1,
                 cursor: isSubmitting ? "not-allowed" : "pointer",
                 "&:hover": {
-                  background: isSubmitting ? theme[mode].gray : theme[mode].blueDark,
+                  background: isSubmitting
+                    ? theme[mode].gray
+                    : theme[mode].blueDark,
                 },
               }}
               sxButtonRestore={{
                 color: isSubmitting ? theme[mode].gray : theme[mode].blueDark,
-                borderColor: isSubmitting ? theme[mode].gray : theme[mode].blueDark,
+                borderColor: isSubmitting
+                  ? theme[mode].gray
+                  : theme[mode].blueDark,
                 opacity: isSubmitting ? 0.7 : 1,
                 cursor: isSubmitting ? "not-allowed" : "pointer",
                 "&:hover": {
-                  borderColor: isSubmitting ? theme[mode].gray : theme[mode].blue,
+                  borderColor: isSubmitting
+                    ? theme[mode].gray
+                    : theme[mode].blue,
                   color: isSubmitting ? theme[mode].gray : theme[mode].blue,
                 },
               }}

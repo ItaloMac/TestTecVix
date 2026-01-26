@@ -27,6 +27,9 @@
     "successStop": "VM stopped successfully!",
     "successStart": "VM started successfully!",
     "errorStop": "Error stopping VM. Please try again.",
-    "errorStart": "Error starting VM. Please try again."
+    "errorStart": "Error starting VM. Please try again.",
+    "mspRegister": {
+      "newMsp": "Novo MSP"
+    }
   }
 }

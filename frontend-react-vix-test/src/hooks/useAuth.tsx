@@ -25,7 +25,7 @@ export const useAuth = () => {
     });
 
     if (!token || !idUser || !isLogged) {
-      return null; 
+      return null;
     }
 
     if (isTokenExpired(token)) {

@@ -47,69 +47,67 @@ interface IUserProfileState extends IUserProfile {
 }
 
 export const useZUserProfile = create<IUserProfileState>()(
-  middlewareLocalStorage<IUserProfileState>("user-profile")(
-    (set) => ({
-      ...INIT_STATE,
+  middlewareLocalStorage<IUserProfileState>("user-profile")((set) => ({
+    ...INIT_STATE,
 
-      setUser: (user) => {
-        set((state) => {
-          const newState = { ...state, ...user };
-          newState.isLogged = Boolean(newState.token && newState.idUser);
-          
-          console.log("Usuário atualizado:", {
-            idUser: newState.idUser,
-            username: newState.username,
-            hasToken: !!newState.token,
-            role: newState.role,
-            isLogged: newState.isLogged,
-          });
-          
-          return newState;
+    setUser: (user) => {
+      set((state) => {
+        const newState = { ...state, ...user };
+        newState.isLogged = Boolean(newState.token && newState.idUser);
+
+        console.log("Usuário atualizado:", {
+          idUser: newState.idUser,
+          username: newState.username,
+          hasToken: !!newState.token,
+          role: newState.role,
+          isLogged: newState.isLogged,
         });
-      },
 
-      setAccessToken: (token) => {
-        set((state) => {
-          const newState = { ...state, token };
-          newState.isLogged = Boolean(newState.token && newState.idUser);
-          return newState;
-        });
-      },
+        return newState;
+      });
+    },
 
-      setRole: (role) => {
-        set((state) => ({ ...state, role }));
-      },
+    setAccessToken: (token) => {
+      set((state) => {
+        const newState = { ...state, token };
+        newState.isLogged = Boolean(newState.token && newState.idUser);
+        return newState;
+      });
+    },
 
-      setIdBrand: (idBrand) => {
-        set((state) => ({ ...state, idBrand }));
-      },
+    setRole: (role) => {
+      set((state) => ({ ...state, role }));
+    },
 
-      setIdUser: (idUser) => {
-        set((state) => {
-          const newState = { ...state, idUser };
-          newState.isLogged = Boolean(newState.token && newState.idUser);
-          return newState;
-        });
-      },
+    setIdBrand: (idBrand) => {
+      set((state) => ({ ...state, idBrand }));
+    },
 
-      setUsername: (username) => {
-        set((state) => ({ ...state, username }));
-      },
+    setIdUser: (idUser) => {
+      set((state) => {
+        const newState = { ...state, idUser };
+        newState.isLogged = Boolean(newState.token && newState.idUser);
+        return newState;
+      });
+    },
 
-      setUserEmail: (userEmail) => {
-        set((state) => ({ ...state, userEmail }));
-      },
+    setUsername: (username) => {
+      set((state) => ({ ...state, username }));
+    },
 
-      clearUser: () => {
-        set(INIT_STATE);
-      },
+    setUserEmail: (userEmail) => {
+      set((state) => ({ ...state, userEmail }));
+    },
 
-      updateLoginStatus: () => {
-        set((state) => ({
-          ...state,
-          isLogged: Boolean(state.token && state.idUser),
-        }));
-      },
-    })
-  )
+    clearUser: () => {
+      set(INIT_STATE);
+    },
+
+    updateLoginStatus: () => {
+      set((state) => ({
+        ...state,
+        isLogged: Boolean(state.token && state.idUser),
+      }));
+    },
+  })),
 );
