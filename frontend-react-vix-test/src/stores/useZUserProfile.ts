@@ -16,7 +16,7 @@ export interface IUserProfile {
   token: string | null;
   idBrand: number | null;
   role: TRole | null;
-  isLogged: boolean; // ✅ Mover para dentro da interface
+  isLogged: boolean;
 }
 
 const INIT_STATE: IUserProfile = {
@@ -31,7 +31,7 @@ const INIT_STATE: IUserProfile = {
   lastLoginDate: "",
   role: null,
   isActive: false,
-  isLogged: false, // ✅ Adicionar no estado inicial
+  isLogged: false,
 };
 
 interface IUserProfileState extends IUserProfile {
@@ -43,7 +43,7 @@ interface IUserProfileState extends IUserProfile {
   setUsername: (username: string) => void;
   setUserEmail: (userEmail: string) => void;
   clearUser: () => void;
-  updateLoginStatus: () => void; // ✅ Função para atualizar status
+  updateLoginStatus: () => void;
 }
 
 export const useZUserProfile = create<IUserProfileState>()(
@@ -56,7 +56,7 @@ export const useZUserProfile = create<IUserProfileState>()(
           const newState = { ...state, ...user };
           newState.isLogged = Boolean(newState.token && newState.idUser);
           
-          console.log("👤 Usuário atualizado:", {
+          console.log("Usuário atualizado:", {
             idUser: newState.idUser,
             username: newState.username,
             hasToken: !!newState.token,
@@ -101,7 +101,6 @@ export const useZUserProfile = create<IUserProfileState>()(
       },
 
       clearUser: () => {
-        console.log("🗑️ Limpando dados do usuário...");
         set(INIT_STATE);
       },
 

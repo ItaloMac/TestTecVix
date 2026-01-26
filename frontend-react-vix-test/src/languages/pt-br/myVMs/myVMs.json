@@ -15,5 +15,18 @@
   "active": "Ativa",
   "inactive": "Inativa",
   "onlyMyVms": "Apenas minhas VMs",
-  "onlyMSPVms": "Apenas VMs do MSP"
+  "onlyMSPVms": "Apenas VMs do MSP",
+  "alerts": {
+    "vmStatusChange": "Alterar Status da VM",
+    "alertStopVM": "Tem certeza que deseja parar esta VM?",
+    "alertStartVM": "Tem certeza que deseja iniciar esta VM?",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "stopping": "Parando...",
+    "starting": "Iniciando...",
+    "successStop": "VM parada com sucesso!",
+    "successStart": "VM iniciada com sucesso!",
+    "errorStop": "Erro ao parar a VM. Tente novamente.",
+    "errorStart": "Erro ao iniciar a VM. Tente novamente."
+  }
 }
