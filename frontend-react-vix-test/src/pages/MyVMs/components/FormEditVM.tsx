@@ -15,7 +15,6 @@ import { ModalConfirmCreate } from "../../VirtualMachine/components/ModalConfirm
 import { CloseXIcon } from "../../../icons/CloseXIcon";
 import { useZMyVMsList } from "../../../stores/useZMyVMsList";
 import { PlayCircleIcon } from "../../../icons/PlayCircleIcon";
-// import { PauseCircleIcon } from "../../../icons/PauseCircleIcon";
 import { StopCircleIcon } from "../../../icons/StopCircleIcon";
 import { TextRob16FontL } from "../../../components/TextL";
 import { useStatusInfo } from "../../../hooks/useStatusInfo";
@@ -28,40 +27,51 @@ import { ModalStopVM } from "./ModalStopVM";
 interface IProps {
   onClose: (edit?: boolean) => void;
 }
+
 export const FormEditVM = ({ onClose }: IProps) => {
   const { theme, mode } = useZTheme();
   const { t } = useTranslation();
   const {
     storageOptions,
     localizationOptions,
-    updateVM,
+    updateVMData,
     validPassword,
     deleteVM,
     isLoadingDeleteVM,
     getNetworkType,
     isLoadingUpdateVM,
+    brandMasterOptions,
   } = useVmResource();
 
   const { statusHashMap } = useStatusInfo();
   const { currentVM, setCurrentVM } = useZMyVMsList();
-  const [vmPassword, setVmPassword] = useState(currentVM.pass);
-  const [vmName, setVmName] = useState(currentVM.vmName);
+
+  const [vmPassword, setVmPassword] = useState(currentVM.pass || "");
+  const [vmName, setVmName] = useState(currentVM.vmName || "");
   const [vmSO, setVmSO] = useState<TOptions>({
-    label: currentVM.os,
-    value: currentVM.os,
+    label: currentVM.os || "",
+    value: currentVM.os || "",
   });
-  const [vmvCpu, setVmvCpu] = useState(currentVM.vCPU);
-  const [vmMemory, setVmMemory] = useState(currentVM.ram);
-  const [vmDisk, setVmDisk] = useState(currentVM.disk);
-  const [vmStorageType] = useState<TOptions>({
+  const [vmvCpu, setVmvCpu] = useState(currentVM.vCPU || 1);
+  const [vmMemory, setVmMemory] = useState(currentVM.ram || 1);
+  const [vmDisk, setVmDisk] = useState(currentVM.disk || 50);
+  const [vmStorageType, setVmStorageType] = useState<TOptions>({
     value: "ssd",
     label: "SSD",
   });
-  const [vmLocalization] = useState<TOptions>({
-    label: localizationOptions[0]?.label,
-    value: localizationOptions[0]?.value,
+  const [vmLocalization, setVmLocalization] = useState<TOptions>({
+    label: localizationOptions[0]?.label || "",
+    value: localizationOptions[0]?.value || "",
   });
-  const [hasBackup, setHasBackup] = useState(currentVM.hasBackup);
+  const [hasBackup, setHasBackup] = useState(currentVM.hasBackup || false);
+  const [vmBrandMaster, setVmBrandMaster] = useState<TOptions>(() => {
+    const currentBrand = brandMasterOptions.find(
+      (brand) => brand.value === currentVM.idBrandMaster,
+    );
+    return currentBrand
+      ? { label: currentBrand.label, value: currentBrand.value }
+      : { label: "", value: "" };
+  });
 
   const [openConfirm, setOpenConfirm] = useState(false);
   const [status, setStatus] = useState<string | null>(currentVM.status);
@@ -79,43 +89,38 @@ export const FormEditVM = ({ onClose }: IProps) => {
     setVmvCpu(currentVM.vCPU);
     setVmMemory(currentVM.ram);
     setVmDisk(currentVM.disk);
-    // setVmStorageType(null);
-    // setVmLocalization(null);
+    setVmStorageType(null);
+    setVmLocalization(null);
     setHasBackup(currentVM.hasBackup);
     setStatus(currentVM.status);
+    const currentBrand = brandMasterOptions.find(
+      (brand) => brand.value === currentVM.idBrandMaster,
+    );
+    setVmBrandMaster(
+      currentBrand
+        ? { label: currentBrand.label, value: currentBrand.value }
+        : null,
+    );
     onClose();
   };
 
   const handleEditVm = async () => {
-    const vm = {
-      hasBackup,
-      vmPassword,
-      vmName,
-      vmSO,
-      vmvCpu,
-      vmMemory,
-      vmDisk,
-      vmStorageType,
-      vmLocalization,
-      status,
-      oldVM: currentVM,
-    };
     setOpenConfirm(false);
     const isValidPass = validPassword(vmPassword);
     if (!isValidPass) return;
-    await updateVM(
-      {
-        ...vm,
-        vmName: vmName,
-        vCPU: vmvCpu,
-        ram: vmMemory,
-        disk: vmDisk,
-        hasBackup: hasBackup,
-        os: String(vmSO?.value) || "",
-        pass: vmPassword,
-      },
-      currentVM.idVM,
-    );
+
+    await updateVMData({
+      idVM: currentVM.idVM,
+      vmName: vmName,
+      vCPU: vmvCpu,
+      ram: vmMemory,
+      disk: vmDisk,
+      hasBackup: hasBackup,
+      os: String(vmSO?.value) || "",
+      pass: vmPassword,
+      idBrandMaster: Number(vmBrandMaster?.value) || currentVM.idBrandMaster,
+    });
+
     onClose(true);
   };
 
@@ -137,14 +142,7 @@ export const FormEditVM = ({ onClose }: IProps) => {
     onClose(true);
   };
 
-  const disabledBtn =
-    !vmName ||
-    !vmSO ||
-    !vmvCpu ||
-    !vmMemory ||
-    !vmDisk ||
-    !vmPassword ||
-    !vmLocalization;
+  const disabledBtn = !vmName?.trim() || !vmPassword?.trim();
 
   return (
     <>
@@ -203,12 +201,11 @@ export const FormEditVM = ({ onClose }: IProps) => {
             }}
           >
             <LabelInputVM
-              onChange={() => {}}
+              onChange={setVmPassword}
               value={vmPassword}
               label={t("createVm.password")}
               placeholder={t("createVm.userPassword")}
               type="password"
-              disabled
             />
             <PasswordValidations vmPassword={vmPassword} />
           </Stack>
@@ -224,6 +221,18 @@ export const FormEditVM = ({ onClose }: IProps) => {
           label={t("createVm.vmName")}
           placeholder={t("createVm.sampleName")}
           containerSx={{
+            "@media (min-width: 660px)": {
+              maxWidth: "288px",
+            },
+          }}
+        />
+        {/* Brand Master Selection */}
+        <DropDowText
+          label={t("createVm.brandMaster") || "Brand Master"}
+          data={brandMasterOptions}
+          value={vmBrandMaster}
+          onChange={setVmBrandMaster}
+          sxContainer={{
             "@media (min-width: 660px)": {
               maxWidth: "288px",
             },

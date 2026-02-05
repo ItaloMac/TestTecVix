@@ -241,8 +241,9 @@ export const MspTable = () => {
                     padding: "0 10px",
                     fontWeight: "400",
                     borderRadius: "12px",
-                    border: `1px solid ${msp.isActive ? theme[mode].ok : theme[mode].danger
-                      }`,
+                    border: `1px solid ${
+                      msp.isActive ? theme[mode].ok : theme[mode].danger
+                    }`,
                     color: msp.isActive ? theme[mode].ok : theme[mode].danger,
                   }}
                 >

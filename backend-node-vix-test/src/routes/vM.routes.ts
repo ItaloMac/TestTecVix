@@ -1,9 +1,9 @@
 import { Router } from "express";
 import { VMController } from "../controllers/VMController";
 import { API_VERSION, ROOT_PATH } from "../constants/basePathRoutes";
-// import { isManagerOrIsAdmin } from "../authUser/isManagerOrIsAdmin";
-// import { isAdmin } from "../authUser/isAdmin";
-// import { authUser } from "../auth/authUser";
+import { isManagerOrIsAdmin } from "../auth/isManagerOrIsAdmin";
+import { isAdmin } from "../auth/isAdmin";
+import { authUser } from "../auth/authUser";
 
 const BASE_PATH = API_VERSION.V1 + ROOT_PATH.VM; // /api/v1/vm
 
@@ -16,27 +16,38 @@ export const makeVMController = () => {
 const vMController = makeVMController();
 
 // ========= GETs =========
-vMRoutes.get(
-  BASE_PATH,
-  // authUser,
-  async (req, res) => {
-    await vMController.listAll(req, res);
-  },
-);
+vMRoutes.get(BASE_PATH, authUser, async (req, res) => {
+  await vMController.listAll(req, res);
+});
 
-vMRoutes.get(
-  `${BASE_PATH}/:idVM`, // authUser,
-  async (req, res) => {
-    await vMController.getById(req, res);
-  },
-);
+vMRoutes.get(`${BASE_PATH}/:idVM`, authUser, async (req, res) => {
+  await vMController.getById(req, res);
+});
+
+vMRoutes.get(`${BASE_PATH}/:idVM/metrics`, authUser, async (req, res) => {
+  await vMController.metrics(req, res);
+});
 
 // ========= POSTs =========
+vMRoutes.post(BASE_PATH, authUser, isManagerOrIsAdmin, async (req, res) => {
+  await vMController.createVM(req, res);
+});
+
 vMRoutes.post(
-  BASE_PATH, // authUser,
-  // isManagerOrIsAdmin,
+  `${BASE_PATH}/:idVM/start`,
+  authUser,
+  isManagerOrIsAdmin,
   async (req, res) => {
-    await vMController.createVM(req, res);
+    await vMController.startVM(req, res);
+  },
+);
+
+vMRoutes.post(
+  `${BASE_PATH}/:idVM/stop`,
+  authUser,
+  isManagerOrIsAdmin,
+  async (req, res) => {
+    await vMController.stopVM(req, res);
   },
 );
 
@@ -44,21 +55,17 @@ vMRoutes.post(
 
 vMRoutes.put(
   `${BASE_PATH}/:idVM`,
-  //authUser,
+  authUser,
 
-  //isManagerOrIsAdmin,
+  isManagerOrIsAdmin,
   async (req, res) => {
     await vMController.updateVM(req, res);
   },
 );
 
 // ======== DELETEs ========
-vMRoutes.delete(
-  `${BASE_PATH}/:idVM`, //authUser,
-  //isAdmin,
-  async (req, res) => {
-    await vMController.deleteVM(req, res);
-  },
-);
+vMRoutes.delete(`${BASE_PATH}/:idVM`, authUser, isAdmin, async (req, res) => {
+  await vMController.deleteVM(req, res);
+});
 
 export { vMRoutes };

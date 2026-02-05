@@ -36,8 +36,6 @@ describe("LogoBrand Component", () => {
     expect(logoImage).toHaveAttribute("alt", "logo");
   });
 
-
-
   it("matches the snapshot", () => {
     (useZTheme as unknown as Mock).mockReturnValue({
       mode: "light",

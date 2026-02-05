@@ -15,6 +15,7 @@ export interface IVMForm {
   vmLocalization: TOptions | null;
   hasBackup: boolean;
   vmNetwork: IGenericOptionsTyped<ENetworkType> | null;
+  vmBrandMaster: TOptions | null;
   openConfirm: boolean;
   searchMarketPlace: string;
   category: TOptions;
@@ -34,6 +35,7 @@ const INIT_STATE: IVMForm = {
   vmLocalization: null,
   hasBackup: false,
   vmNetwork: null,
+  vmBrandMaster: null,
   openConfirm: false,
   searchMarketPlace: "",
   category: null,
@@ -54,6 +56,7 @@ interface IVMFormState extends IVMForm {
   setVmLocalization(vmLocalization: TOptions | null): void;
   setHasBackup(hasBackup: boolean): void;
   setVmNetwork(vmNetwork: IGenericOptionsTyped<ENetworkType> | null): void;
+  setVmBrandMaster(vmBrandMaster: TOptions | null): void;
   setOpenConfirm(openConfirm: boolean): void;
   setSearchMarketPlace: (str: string) => void;
   setCategory: (category: TOptions) => void;
@@ -79,6 +82,8 @@ export const useZVM = create<IVMFormState>((set) => ({
     set((state) => ({ ...state, vmLocalization })),
   setHasBackup: (hasBackup) => set((state) => ({ ...state, hasBackup })),
   setVmNetwork: (vmNetwork) => set((state) => ({ ...state, vmNetwork })),
+  setVmBrandMaster: (vmBrandMaster) =>
+    set((state) => ({ ...state, vmBrandMaster })), // ✅ Adicione esta linha
   setOpenConfirm: (openConfirm) => set((state) => ({ ...state, openConfirm })),
   setSearchMarketPlace: (str) =>
     set((state) => ({ ...state, searchMarketPlace: str })),

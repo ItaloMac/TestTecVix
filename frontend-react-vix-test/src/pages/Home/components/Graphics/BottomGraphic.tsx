@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   Line,
   XAxis,
@@ -16,10 +15,9 @@ import { useZTheme } from "../../../../stores/useZTheme";
 import { useTranslation } from "react-i18next";
 
 import { useZGlobalVar } from "../../../../stores/useZGlobalVar";
-import { IFormatData } from "../../../../types/socketType";
-
+import { useVmMetrics } from "../../../../hooks/useVMMetrics";
 export const BottomGraphic = () => {
-  const [chartData] = useState<IFormatData[]>([]);
+  const { memoryData: chartData } = useVmMetrics();
   const { theme, mode } = useZTheme();
   const { t } = useTranslation();
 

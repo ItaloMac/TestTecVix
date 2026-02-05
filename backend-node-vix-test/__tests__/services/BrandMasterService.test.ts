@@ -3,7 +3,6 @@ import { BrandMasterModel } from "../../src/models/BrandMasterModel";
 // Mocks
 jest.mock("../../src/models/BrandMasterModel");
 
-
 describe("BrandMasterService", () => {
   let brandMasterService: BrandMasterService;
   let brandMasterModel: any;

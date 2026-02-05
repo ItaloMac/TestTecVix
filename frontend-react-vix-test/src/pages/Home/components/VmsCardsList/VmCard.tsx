@@ -1,7 +1,6 @@
 import { Box, Button, Divider, IconButton, Stack } from "@mui/material";
 import { useZTheme } from "../../../../stores/useZTheme";
 import { useTranslation } from "react-i18next";
-
 import CheckIcon from "@mui/icons-material/Check";
 import CloseIcon from "@mui/icons-material/Close";
 import { useEffect, useState } from "react";
@@ -14,7 +13,6 @@ import { Btn } from "../../../../components/Buttons/Btn";
 import { TextRob12Font2Xs } from "../../../../components/Text2Xs";
 import { checkStatus } from "../../../../utils/checkStatus";
 import { TextRob16FontL } from "../../../../components/TextL";
-import { ModalChangeValueInput } from "../../../../components/Modal/ModalChangeValueInput";
 import { useSelfPosition } from "../../../../hooks/useSelfPosition";
 import { ModalSlider } from "../../../../components/Modal/ModalSlider";
 import { ModalWarningDisk } from "./ModalWarningDisk";
@@ -26,6 +24,7 @@ import { TextRob14Font1Xs } from "../../../../components/Text1Xs";
 import { TerminalIcon } from "../../../../icons/TerminalIcon";
 import { MonitorIcon } from "../../../../icons/MonitorIcon";
 import { IVMTask, taskMock } from "../../../../types/VMTypes";
+import { ModalEditVM } from "../../../../components/Modal/ModalEditVM";
 
 export interface IVmCardProps {
   vmId: number;
@@ -75,11 +74,14 @@ export const VmCard = ({
   } = useZGlobalVar();
 
   const {
-    updateNameVm,
     updateDiskSizeVm,
     getVMById: getVMByIdResource,
     isLoading,
     getOS,
+    startVm,
+    stopVm,
+    updateVMData,
+    deleteVM,
   } = useVmResource();
 
   const getVMById = async () => {
@@ -115,16 +117,18 @@ export const VmCard = ({
     setShowConfirmation(false);
   };
 
-  const handleStop = () => {
+  const handleStop = async () => {
     setStatusState("STOPPED");
     if (checkStatus(statusState, taskState?.action).isRunning)
       setShowConfirmation(true);
+    await stopVm(vmId);
   };
 
-  const handleStart = () => {
+  const handleStart = async () => {
     setStatusState("RUNNING");
     if (!checkStatus(statusState, taskState?.action).isRunning)
       setShowConfirmation(true);
+    await startVm(vmId);
   };
 
   const closeModalWarning = () => {
@@ -139,10 +143,13 @@ export const VmCard = ({
     await getVMById();
   };
 
-  const confirmChangeName = async (val: string) => {
-    setVmNameState(val);
-    await updateNameVm({ idVM: vmId, vmName: val.toString() });
-    await getVMById();
+  const handleDeleteVM = async () => {
+    const result = await deleteVM(vmId);
+    if (result) {
+      setOpenModal(false);
+      // Atualiza a lista de VMs após deletar
+      window.location.reload();
+    }
   };
 
   const hasPandingTaskShutdown =
@@ -237,7 +244,7 @@ export const VmCard = ({
               backgroundColor: actionExec ? theme[mode].blue : "transparent",
               border:
                 checkStatus(statusState, taskState?.action).isStopped ||
-                  checkStatus(statusState, taskState?.action).isPaused
+                checkStatus(statusState, taskState?.action).isPaused
                   ? "1px solid"
                   : "0px solid",
               borderColor: actionExec ? theme[mode].blue : theme[mode].tertiary,
@@ -529,7 +536,7 @@ export const VmCard = ({
                 checkStatus(statusState, taskState?.action, taskState?.task)
                   .isWaiting
               }
-              onClick={() => { }}
+              onClick={() => {}}
               sx={{
                 width: "40px",
                 height: "27px",
@@ -554,7 +561,7 @@ export const VmCard = ({
                 checkStatus(statusState, taskState?.action, taskState?.task)
                   .isWaiting
               }
-              onClick={() => { }}
+              onClick={() => {}}
               sx={{
                 width: "40px",
                 height: "27px",
@@ -576,14 +583,35 @@ export const VmCard = ({
       </Stack>
       {/* Modais */}
       {openModal && (
-        <ModalChangeValueInput
-          label={vmNameState}
+        <ModalEditVM
           open={openModal}
-          value={vmNameState}
-          changeValue={(val) => confirmChangeName(val?.toString())}
+          initialValues={{
+            name: vmNameState as string,
+            cpu: Number(cpuState),
+            memory: Number(memoryState),
+            disk: Number(diskState),
+            backupEnabled: true,
+          }}
           onClose={() => setOpenModal(false)}
+          onConfirm={async (data) => {
+            try {
+              await updateVMData({
+                idVM: vmId,
+                vmName: data.vmName,
+                ...(data.password && { password: data.password }),
+                vCPU: data.vCPU,
+                ram: data.ram,
+                disk: data.disk,
+              });
+              await getVMById();
+            } catch (error) {
+              console.error("Error updating VM:", error);
+            }
+          }}
+          onDelete={handleDeleteVM}
         />
       )}
+
       {openModalSlider && Boolean(position.x || position.y) && (
         <ModalSlider
           step={32}

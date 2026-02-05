@@ -10,7 +10,7 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     t: (key: string) => key, // Retorna a chave de tradução
   }),
-  initReactI18next: { type: "3rdParty", init: () => { } }, // Mock de initReactI18next
+  initReactI18next: { type: "3rdParty", init: () => {} }, // Mock de initReactI18next
 }));
 
 describe("Searchbar Component", () => {
@@ -23,8 +23,4 @@ describe("Searchbar Component", () => {
 
     expect(input.value).toBe("Test search");
   });
-
-
-
-
 });

@@ -5,6 +5,7 @@ import { STATUS_CODE } from "../constants/statusCode";
 import { verifyToken } from "../utils/jwt";
 import { CustomRequest } from "../types/custom";
 import { user } from "@prisma/client";
+import { UserModel } from "../models/UserModel";
 
 export const authUser = async (
   req: CustomRequest<user>,
@@ -16,13 +17,20 @@ export const authUser = async (
     throw new AppError(ERROR_MESSAGE.INVALID_TOKEN, STATUS_CODE.UNAUTHORIZED);
   }
   const token = authorization.split(" ")[1];
+  if (!token) {
+    throw new AppError(ERROR_MESSAGE.INVALID_TOKEN, STATUS_CODE.UNAUTHORIZED);
+  }
 
-  // const idUser = verifyToken(token);
-  // const user = //
+  const payload = verifyToken(token);
+  const userModel = new UserModel();
+  const user = await userModel.getBydId(payload.sub);
+  if (!user) {
+    throw new AppError(ERROR_MESSAGE.USER_NOT_FOUND, STATUS_CODE.NOT_FOUND);
+  }
 
-  // if (isInvalidUser) {
-  //   throw new AppError(ERROR_MESSAGE.UNAUTHORIZED, STATUS_CODE.UNAUTHORIZED);
-  // }
-  // req.user = user;
+  if (!user.isActive) {
+    throw new AppError(ERROR_MESSAGE.UNAUTHORIZED, STATUS_CODE.UNAUTHORIZED);
+  }
+  req.user = user;
   return next();
 };

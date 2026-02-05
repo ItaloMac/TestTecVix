@@ -1,14 +1,16 @@
 import React, { useState } from "react";
 
 function App() {
-    const [count, setCount] = useState(0);
+  const [count, setCount] = useState(0);
 
-    return (
-        <div>
-            <button data-testid="count" onClick={() => setCount((c) => c + 1)}>
-            </button>
-        </div>
-    );
+  return (
+    <div>
+      <button
+        data-testid="count"
+        onClick={() => setCount((c) => c + 1)}
+      ></button>
+    </div>
+  );
 }
 
 export default App;

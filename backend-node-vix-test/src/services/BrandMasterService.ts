@@ -10,7 +10,7 @@ import { ERROR_MESSAGE } from "../constants/erroMessages";
 import { STATUS_CODE } from "../constants/statusCode";
 
 export class BrandMasterService {
-  constructor() { }
+  constructor() {}
   private brandMasterModel = new BrandMasterModel();
 
   async getSelf(domain: string) {
@@ -26,7 +26,7 @@ export class BrandMasterService {
     return this.brandMasterModel.listAll(validQuery);
   }
 
-  async createNewBrandMaster(data: TBrandMaster, user: user) {
+  async createNewBrandMaster(data: TBrandMaster) {
     const validData = brandMasterSchema.parse(data);
 
     if (validData.contract) {
@@ -95,7 +95,7 @@ export class BrandMasterService {
     });
   }
 
-  async deleteBrandMaster(idBrandMaster: number, user: user) {
+  async deleteBrandMaster(idBrandMaster: number) {
     const oldBrandMaster = await this.brandMasterModel.getById(idBrandMaster);
     if (!oldBrandMaster) {
       throw new AppError(

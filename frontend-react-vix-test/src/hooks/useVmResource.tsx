@@ -4,9 +4,10 @@ import { useZUserProfile } from "../stores/useZUserProfile";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./useAuth";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { passwordRegex, validatePassword } from "../utils/genStrongPass";
 import { MIN_PASS_SIZE } from "../configs/contants";
+import { useBrandMasterResources } from "./useBrandMasterResources";
 
 import {
   ENetworkType,
@@ -25,10 +26,30 @@ export const useVmResource = () => {
   const [isLoadingCreateVM, setIsLoadingCreateVM] = useState(false);
   const [isLoadingUpdateVM, setIsLoadingUpdateVM] = useState(false);
   const [isLoadingDeleteVM, setIsLoadingDeleteVM] = useState(false);
+  const [brandMasterOptions, setBrandMasterOptions] = useState<
+    { value: number; label: string }[]
+  >([]);
   const { t } = useTranslation();
   const { idBrand, role } = useZUserProfile();
   const navigate = useNavigate();
   const { getAuth } = useAuth();
+  const { listAllBrands } = useBrandMasterResources();
+
+  useEffect(() => {
+    const fetchBrandMasters = async () => {
+      const brands = await listAllBrands();
+      if (brands && brands.result) {
+        const options = brands.result
+          .filter((brand) => brand.isActive && !brand.deletedAt) // Apenas ativas
+          .map((brand) => ({
+            value: brand.idBrandMaster,
+            label: brand.brandName || `Brand #${brand.idBrandMaster}`,
+          }));
+        setBrandMasterOptions(options);
+      }
+    };
+    fetchBrandMasters();
+  }, []);
 
   const osNotFound = {
     idVMISO: 0,
@@ -84,6 +105,29 @@ export const useVmResource = () => {
     },
   ];
 
+  const operatingSystemOptions = [
+    {
+      value: "ubuntu2404",
+      label: "Ubuntu 24.04 LTS",
+    },
+    {
+      value: "centos10",
+      label: "CentOS 10",
+    },
+    {
+      value: "win2019std",
+      label: "Windows Server 2019 Standard",
+    },
+    {
+      value: "debian13",
+      label: "Debian 13",
+    },
+    {
+      value: "debian12",
+      label: "Debian 12",
+    },
+  ];
+
   const networkTypeOptions: { value: ENetworkType; label: string }[] = [
     {
       value: ENetworkType.public,
@@ -131,6 +175,7 @@ export const useVmResource = () => {
       url: "/vm",
       data: {
         ...vm,
+        idBrandMaster: vm.idBrandMaster || idBrand,
       },
       auth,
     });
@@ -252,6 +297,32 @@ export const useVmResource = () => {
     return;
   };
 
+  const updateVMData = async (
+    data: { idVM: number } & Partial<IVMResource>,
+  ) => {
+    const { idVM, ...vmData } = data;
+    const auth = await getAuth();
+    setIsLoadingUpdateVM(true);
+
+    const response = await api.put<IVMCreatedResponse>({
+      url: `/vm/${idVM}`,
+      data: {
+        ...vmData,
+        idBrandMaster: vmData.idBrandMaster || idBrand,
+      },
+      auth,
+    });
+
+    setIsLoadingUpdateVM(false);
+    if (response.error) {
+      toast.error(response.message);
+      return;
+    }
+
+    toast.success(t("createVm.updateVmSuccess"));
+    return response.data;
+  };
+
   const deleteVM = async (idVM: number) => {
     if (role !== "admin") return toast.error(t("generic.errorOlnlyAdmin"));
     if (!idVM) return;
@@ -324,25 +395,56 @@ export const useVmResource = () => {
     return Boolean(response.data);
   };
 
+  const stopVm = async (idVM: number) => {
+    const auth = await getAuth();
+    const response = await api.post<IVMCreatedResponse>({
+      url: `/vm/${idVM}/stop`,
+      auth,
+    });
+    if (response.error) {
+      toast.error(response.message);
+      return;
+    }
+    toast.success(t("vmDetails.stopVmSuccess"));
+    return;
+  };
+
+  const startVm = async (idVM: number) => {
+    const auth = await getAuth();
+    const response = await api.post<IVMCreatedResponse>({
+      url: `/vm/${idVM}/start`,
+      auth,
+    });
+    if (response.error) {
+      toast.error(response.message);
+      return;
+    }
+  };
+
   return {
     createVm,
     updateNameVm,
     updateDiskSizeVm,
     getVMById,
     updateVM,
+    updateVMData,
     validPassword,
     deleteVM,
     getOS,
     getNetworkType,
     storageOptions,
     localizationOptions,
+    operatingSystemOptions,
     isLoading,
     networkTypeOptions,
+    brandMasterOptions,
     isLoadingCreateVM,
     isLoadingUpdateVM,
     isLoadingDeleteVM,
     getOSDeletedLabel,
     monitoringVMStatus,
     updateVMStatus,
+    stopVm,
+    startVm,
   };
 };

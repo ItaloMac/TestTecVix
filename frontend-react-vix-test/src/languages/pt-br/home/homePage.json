@@ -1,42 +1,47 @@
 {
   "hi": "Olá",
   "title": "Nuvem",
-  "count": "count é <1>{{count}}</1>",
+  "count": "contagem é <1>{{count}}</1>",
   "search": "Pesquisar",
-  "status": "Estado: {{status}}",
+  "status": "Status: {{status}}",
   "cpu": "vCPU:",
   "ram": "RAM:",
   "disk": "Disco:",
   "stop": "Parar",
-  "start": "Executar",
+  "start": "Iniciar",
   "restart": "Reiniciar",
   "pause": "Pausar",
-  "resume": "Retornar",
+  "resume": "Retomar",
   "vmRecents": "VMs recentes",
   "newVM": "Criar VM",
-  "running": "Ativo",
-  "stopped": "Inativo",
-  "paused": "Pausado",
-  "so": "OS:",
+  "running": "Ativa",
+  "stopped": "Inativa",
+  "paused": "Pausada",
+  "so": "SO:",
   "waiting": "Aguardando",
+  "editVm": "Editar Máquina Virtual",
+  "vmName": "Nome da VM",
+  "vmPassword": "Senha (opcional)",
+  "backup": "Habilitar Backup",
+  "deleteVm": "Excluir",
   "cardOne": {
-    "title": "Bem vindo(a) à",
-    "info": "Você ainda não tem nenhuma VM criada",
-    "linkOne": "Comece a configurar sua máquina virtual",
+    "title": "Bem-vindo ao",
+    "info": "Você ainda não tem VMs criadas",
+    "linkOne": "Comece configurando sua máquina virtual",
     "linkTwoBold": "Dúvidas?",
     "linkTwo": " Acesse o manual da Vituax"
   },
   "cardTwo": {
     "chartCard": {
       "boldTitle": "Computação em nuvem:",
-      "title": " a ascensão nos últimos anos",
-      "valueOne": "R$415 BI",
-      "valueTwo": "R$526 BI",
-      "valueThree": "R$706 BI",
-      "valueFour": "R$1,3 TRI"
+      "title": " um mercado em ascensão nos últimos anos",
+      "valueOne": "US$415 BI",
+      "valueTwo": "US$526 BI",
+      "valueThree": "US$706 BI",
+      "valueFour": "US$1,3 TRI"
     },
     "scaleCard": {
-      "title": "Expanda com a ",
+      "title": "Escale com ",
       "boldTitle": "nuvem"
     },
     "dashboardCard": {
@@ -49,8 +54,8 @@
     }
   },
   "dueModal": {
-    "title": "Fatura prestes a vencer",
-    "desc": "A data de vencimento da sua fatura está se aproximando. Mantenha seus serviços ativos realizando o pagamento até o próximo dia 5.",
+    "title": "Fatura vencendo em breve",
+    "desc": "A data de vencimento da sua fatura está se aproximando. Mantenha seus serviços ativos realizando o pagamento até o dia 5.",
     "seeInvoice": "Ver fatura",
     "close": "Fechar"
   }

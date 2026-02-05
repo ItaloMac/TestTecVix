@@ -16,4 +16,6 @@ export const ERROR_MESSAGE = {
   INVALID_DATA: "Invalid data",
   USERNAME_ALREADY_EXISTS: "Username already exists",
   EMAIL_ALREADY_EXISTS: "Email already exists",
+  INVALID_SIGNATURE: "Invalid signature",
+  USER_NOT_ACTIVE: "User account is not active",
 };
